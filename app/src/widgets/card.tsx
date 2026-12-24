@@ -1,4 +1,4 @@
-import { Color, colorToCSSColor, type Card } from "../engine/definitions"
+import { Color, colorToCSSColor, type Card, type Cost } from "../engine/definitions"
 import TiltedCard, { TiltedCardLayer } from "../../components/TiltedCard";
 import type { CSSProperties } from "react";
 import "./card.css";
@@ -28,7 +28,7 @@ export const CardWidget = ({ card }: { card: Card }) => {
                     </span>
                 )}
                 <div className="card-front__costs" role="group" aria-label="Card cost">
-                    {getCardCosts(card)
+                    {getCostShapes(card.cost)
                         .filter(({ number }) => number > 0)
                         .map(({ area, ShapeComponent, color, number }) => (
                             <ShapeComponent
@@ -49,7 +49,7 @@ export const CardWidget = ({ card }: { card: Card }) => {
 
 
 export const CardRevers = ({ card }: { card: Card }) => {
-    const costs = getCardCosts(card);
+    const costs = getCostShapes(card.cost);
 
     return (
         <div
@@ -79,13 +79,13 @@ export const CardRevers = ({ card }: { card: Card }) => {
 }
 
 
-function getCardCosts(card: Card) {
+export function getCostShapes(cost: Cost) {
     return [
-        { area: "white", ShapeComponent: Triangle, color: Color.white, number: card.cost.white },
-        { area: "blue", ShapeComponent: Square, color: Color.blue, number: card.cost.blue },
-        { area: "green", ShapeComponent: Hexagon, color: Color.green, number: card.cost.green },
-        { area: "red", ShapeComponent: Pentagon, color: Color.red, number: card.cost.red },
-        { area: "brown", ShapeComponent: Septagon, color: Color.brown, number: card.cost.brown },
+        { area: "white", ShapeComponent: Triangle, color: Color.white, number: cost.white },
+        { area: "blue", ShapeComponent: Square, color: Color.blue, number: cost.blue },
+        { area: "green", ShapeComponent: Hexagon, color: Color.green, number: cost.green },
+        { area: "red", ShapeComponent: Pentagon, color: Color.red, number: cost.red },
+        { area: "brown", ShapeComponent: Septagon, color: Color.brown, number: cost.brown },
     ] as const;
 }
 
