@@ -1,3 +1,5 @@
+import { GemBank } from "./gameState";
+
 export const Color = {
     white: "white",
     blue: "blue",
@@ -32,61 +34,14 @@ export const colorToCSSColor = (color: Color): string => {
         default: return "#FF0000";
     }
 }
-export class Cost {
-    white: number = 0;
-    blue: number = 0;
-    green: number = 0;
-    red: number = 0;
-    brown: number = 0;
-
-    constructor(
-        white?: number,
-        blue?: number,
-        green?: number,
-        red?: number,
-        brown?: number,
-
-    ) {
-        this.white = white ?? 0;
-        this.blue = blue ?? 0;
-        this.green = green ?? 0;
-        this.red = red ?? 0;
-        this.brown = brown ?? 0;
-
-    }
-
-    static fromJSON(json: {
-        white?: number
-        blue?: number
-        green?: number
-        red?: number
-        brown?: number
-
-
-    }) {
-        return new Cost(
-            json.white,
-            json.blue,
-            json.green,
-            json.red,
-            json.brown,
-
-        );
-
-    }
-    getSum() {
-        return this.white + this.blue + this.green + this.red + this.brown
-    }
-
-}
 
 export class Card {
     color: Color;
     points: number;
     level: number;
-    cost: Cost;
+    cost: GemBank;
 
-    constructor(color: Color, cost: Cost, points: number = 0, level: number = 1) {
+    constructor(color: Color, cost: GemBank, points: number = 0, level: number = 1) {
         this.color = color
         this.points = points
         this.level = level
@@ -101,24 +56,27 @@ export class Card {
             green?: number
             red?: number
             brown?: number
+            gold?: number
         } | {
             white?: number
             blue?: number
             green?: number
             red?: number
             brown?: number
+            gold?: number
         }[]
     }) {
         const cost = Array.isArray(json.cost)
-            ? json.cost.reduce<Cost>((total, part) => {
+            ? json.cost.reduce<GemBank>((total, part) => {
                 total.white += part.white ?? 0
                 total.blue += part.blue ?? 0
                 total.green += part.green ?? 0
                 total.red += part.red ?? 0
                 total.brown += part.brown ?? 0
+                total.gold += part.gold ?? 0
                 return total
-            }, new Cost())
-            : new Cost(
+            }, new GemBank())
+            : new GemBank(
                 json.cost.white,
                 json.cost.blue,
                 json.cost.green,

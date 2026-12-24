@@ -1,7 +1,8 @@
-import type { Card } from "./definitions";
-import type { PlayerState } from "./player";
+import { Card } from "./definitions";
+import { PlayerState } from "./player";
+import { Visitor } from "./visitor";
 
-export class ColorBank {
+export class GemBank {
 
     white: number = 0;
     blue: number = 0;
@@ -9,11 +10,82 @@ export class ColorBank {
     red: number = 0;
     brown: number = 0;
     gold: number = 0;
+
+    constructor(
+        white?: number,
+        blue?: number,
+        green?: number,
+        red?: number,
+        brown?: number,
+        gold?: number,
+
+    ) {
+        this.white = white ?? 0;
+        this.blue = blue ?? 0;
+        this.green = green ?? 0;
+        this.red = red ?? 0;
+        this.brown = brown ?? 0;
+        this.gold = gold ?? 0;
+
+    }
+
+    static fromJSON(json: {
+        white?: number
+        blue?: number
+        green?: number
+        red?: number
+        brown?: number
+        gold?: number
+
+    }) {
+        return new GemBank(
+            json.white,
+            json.blue,
+            json.green,
+            json.red,
+            json.brown,
+            json.gold,
+        );
+
+    }
+    getSum() {
+        return this.white + this.blue + this.green + this.red + this.brown + this.gold
+    }
+
 }
 
 export class GameState {
-    cards: Card[] = []
-    players: PlayerState[] = [];
-    ColorBank: ColorBank = new ColorBank();
+    lvl1Cards: Card[] = []
+    lvl2Cards: Card[] = []
+    lvl3Cards: Card[] = []
+    visitors: Card[] = []
 
+    players: PlayerState[] = [new PlayerState(), new PlayerState(), new PlayerState(), new PlayerState()];
+    colorBank: GemBank = new GemBank();
+
+    static async LoadCardsFromMemory(): Promise<GameState> {
+
+        var gameState = new GameState();
+        await Promise.all([
+            fetch("./cards.json").then(response => {
+                if (!response.ok) {
+                    throw new Error("Failed to load cards.json");
+                }
+                return response.json();
+            }),
+            fetch("./visitors.json").then(response => {
+                if (!response.ok) {
+                    throw new Error("Failed to load visitors.json");
+                }
+                return response.json();
+            }),
+        ])
+            .then(([cardsJson, visitorsJson]) => {
+                gameState.lvl1Cards = (cardsJson.map(Card.fromJSON));
+                gameState.visitors = (visitorsJson.map(Visitor.fromJSON));
+            })
+            .catch(error => { throw new Error(`Failed to load Cards, ${error.toString()}`) });
+
+        return gameState;
+    }
 }

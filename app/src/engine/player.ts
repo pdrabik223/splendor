@@ -1,11 +1,13 @@
 import type { Card } from "./definitions";
-import { ColorBank } from "./gameState";
+import { GemBank } from "./gameState";
+import type { Visitor } from "./visitor";
 
 export class PlayerState {
+    playerName: string = "noname";
     collectedCards: Card[] = [];
-    // collectedVisitors: Card[] = [];
+    collectedVisitors: Visitor[] = [];
     reservedCards: Card[] = [];
-    colorBank = new ColorBank();
+    colorBank = new GemBank();
 
     // getPoints -> number 
     // Can buy card -> (Card) -> bool
