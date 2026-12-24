@@ -13,7 +13,7 @@ function App() {
 
 
   useEffect(() => {
-    fetch("/cards.json")
+    fetch("./cards.json")
       .then(response => {
         if (!response.ok) {
           throw new Error("Failed to load cards.json");
