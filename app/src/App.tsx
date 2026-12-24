@@ -8,7 +8,7 @@ function App() {
   const [cards, setCards] = useState<Card[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [gridSize, setGridSize] = useState<[number, number]>([4, 3]);
+  const [gridSize] = useState<[number, number]>([4, 3]);
   const [gridWidth, gridHeight] = gridSize;
 
 
