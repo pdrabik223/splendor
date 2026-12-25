@@ -7,8 +7,18 @@ export class PlayerState {
     collectedCards: Card[] = [];
     collectedVisitors: Visitor[] = [];
     reservedCards: Card[] = [];
-    colorBank = new GemBank();
+    gemBank = new GemBank();
 
+    getPoints(): number {
+        let sum = this.collectedCards.reduce((sum, item) => sum + item.points, 0);
+        sum += this.collectedVisitors.reduce((sum, item) => sum + item.points, 0);
+        return sum;
+    }
+
+    
+    addGems(newGems: GemBank) {
+        this.gemBank = GemBank.add(this.gemBank, newGems);
+    }
     // getPoints -> number 
     // Can buy card -> (Card) -> bool
     // Buy card -> (Card) -> bool

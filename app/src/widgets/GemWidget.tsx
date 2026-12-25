@@ -3,7 +3,13 @@ import { Color, colorToCSSColor } from "../engine/definitions";
 import type { GemBank } from "../engine/gameState";
 
 
-export function getCostShapes(cost: GemBank, skipZeros: boolean = false, skipGold: boolean = false): { area: string, widget: ReactElement }[] {
+export function getCostShapes(
+    cost: GemBank,
+    skipZeros: boolean = false,
+    skipGold: boolean = false,
+    size?: CSSProperties["width"],
+    fontSize?: CSSProperties["fontSize"],
+): { area: string, widget: ReactElement }[] {
     // returns gemWidgets with numbers inside
     let result: { area: string, widget: ReactElement }[] = [];
 
@@ -15,8 +21,8 @@ export function getCostShapes(cost: GemBank, skipZeros: boolean = false, skipGol
                 type="square"
                 className="card-front__shape"
                 color={colorToCSSColor(Color.white)}
-                size="min(14cqw, 16cqh)"
-                fontSize="min(7cqw, 8cqh)"
+                size={size}
+                fontSize={fontSize}
                 textColor={"#333333"}
                 number={cost.white}
             />
@@ -30,8 +36,8 @@ export function getCostShapes(cost: GemBank, skipZeros: boolean = false, skipGol
                 type="pentagon"
                 className="card-front__shape"
                 color={colorToCSSColor(Color.blue)}
-                size="min(14cqw, 16cqh)"
-                fontSize="min(7cqw, 8cqh)"
+                size={size}
+                fontSize={fontSize}
                 textColor={"#FFFFFF"}
                 number={cost.blue}
             />
@@ -45,8 +51,8 @@ export function getCostShapes(cost: GemBank, skipZeros: boolean = false, skipGol
                 type="hexagon"
                 className="card-front__shape"
                 color={colorToCSSColor(Color.green)}
-                size="min(14cqw, 16cqh)"
-                fontSize="min(7cqw, 8cqh)"
+                size={size}
+                fontSize={fontSize}
                 textColor={"#FFFFFF"}
                 number={cost.green}
             />
@@ -60,8 +66,8 @@ export function getCostShapes(cost: GemBank, skipZeros: boolean = false, skipGol
                 type="septagon"
                 className="card-front__shape"
                 color={colorToCSSColor(Color.red)}
-                size="min(14cqw, 16cqh)"
-                fontSize="min(7cqw, 8cqh)"
+                size={size}
+                fontSize={fontSize}
                 textColor={"#FFFFFF"}
                 number={cost.red}
             />
@@ -75,8 +81,8 @@ export function getCostShapes(cost: GemBank, skipZeros: boolean = false, skipGol
                 type="octagon"
                 className="card-front__shape"
                 color={colorToCSSColor(Color.brown)}
-                size="min(14cqw, 16cqh)"
-                fontSize="min(7cqw, 8cqh)"
+                size={size}
+                fontSize={fontSize}
                 textColor={"#FFFFFF"}
                 number={cost.brown}
             />
@@ -91,8 +97,8 @@ export function getCostShapes(cost: GemBank, skipZeros: boolean = false, skipGol
 
                     className="card-front__shape"
                     color={colorToCSSColor(Color.gold)}
-                    size="min(14cqw, 16cqh)"
-                    fontSize="min(7cqw, 8cqh)"
+                    size={size ?? "min(14cqw, 16cqh)"}
+                    fontSize={fontSize ?? "min(7cqw, 8cqh)"}
                     textColor={"#FFFFFF"}
                     number={cost.gold}
                 />
@@ -143,9 +149,9 @@ const shapes: Record<ShapeType, string> = {
 export function Shape({
     type = "circle",
     color = "#456B91",
-    size = 64,
+    size = "min(14cqw, 16cqh)",
     number,
-    fontSize = typeof size === "number" ? size * 0.4 : "1em",
+    fontSize = "min(7cqw, 8cqh)",
     fontWeight = 700,
     textColor = "#FFFFFF",
     className = "",

@@ -25,13 +25,37 @@ function App() {
   if (error != null) return <p className="card-page__message" role="alert">Unable to load cards: {error}</p>
   if (isLoading) return <p className="card-page__message" role="status">Loading cards…</p>
 
-  return (
+  return <>
     <main className="card-page">
-      <header style={{ height: "60px", width: "100%", backgroundColor: "black" }} />
+
+      <header className="app-bar">
+        <div className="app-bar__title">
+          <h1>My Game</h1>
+        </div>
+
+        <div className="app-bar__actions">
+          <button onClick={() => { }}>Settings</button>
+          <button onClick={() => { }}>Menu</button>
+        </div>
+      </header>
+
       <BoardDisplay state={gameState} />
-      <PlayerInfoBar isVertical={false} props={gameState.players[0]} />
-    </main>
-  )
+
+      <section className="player-slot player-slot--top" >
+        <PlayerInfoBar isVertical={false} props={gameState.players[1]} />
+      </section>
+      <section className="player-slot player-slot--left" >
+        <PlayerInfoBar isVertical={true} props={gameState.players[2]} />
+      </section>
+      <section className="player-slot player-slot--right" >
+        <PlayerInfoBar isVertical={true} props={gameState.players[3]} />
+      </section>
+      <section className="player-slot player-slot--bottom" >
+        <PlayerInfoBar isVertical={false} props={gameState.players[0]} />
+      </section>
+
+    </main >
+  </>
 }
 
 export default App

@@ -4,6 +4,32 @@ import type { CSSProperties } from "react";
 import "./card.css";
 import { CostDisplay } from "../CostDisplay";
 
+
+export const CardStackWidget = ({ level, noCardsLeft }: { level: Number, noCardsLeft: Number }) => {
+    if (level && noCardsLeft) {
+    }
+    return <>
+
+        <TiltedCard
+            imageSrc="https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=900&q=80&auto=format&fit=crop"
+            // imageFilter={imageFilters[card.color]}
+            altText="Sunset clouds"
+            captionText="Afterglow"
+            containerHeight="96%"
+            containerWidth="96%"
+            imageHeight="100%"
+            imageWidth="100%"
+            rotateAmplitude={8}
+            scaleOnHover={1.24}
+            glare={0.5}
+            shadow={0.5}
+        // backContent={<CardRevers card={card} />}
+        >
+            <div style={{ backgroundColor: "yellow" }}></div>
+        </TiltedCard>
+    </>
+}
+
 export const CardWidget = ({ card }: { card: Card }) => {
 
     return <>
@@ -26,6 +52,8 @@ export const CardWidget = ({ card }: { card: Card }) => {
         </TiltedCard>
     </>
 }
+
+
 
 const CardRevers = ({ card }: { card: Card }) => {
 
@@ -57,3 +85,30 @@ const CardFront = ({ card }: { card: Card }) => {
     );
 }
 
+
+
+
+
+export const TransparentCard = ({ children }: { children: React.ReactNode }) => {
+
+    return <>
+
+        <TiltedCard
+            // imageSrc="https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=900&q=80&auto=format&fit=crop"
+            // imageFilter={imageFilters[card.color]}
+
+            containerHeight="96%"
+            containerWidth="96%"
+            imageHeight="100%"
+            imageWidth="100%"
+            rotateAmplitude={8}
+            scaleOnHover={1.24}
+            glare={0.5}
+            shadow={0.5}
+            backContent={children}
+        >
+            {children}
+            {/* <div style={{ backgroundColor: "yellow" }}></div> */}
+        </TiltedCard>
+    </>
+}

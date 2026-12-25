@@ -5,6 +5,30 @@ import TiltedCard, { TiltedCardLayer } from "../../../components/TiltedCard";
 import "./card.css";
 import { CostDisplay } from "../CostDisplay";
 
+export const VisitorStackWidget = ({ noCardsLeft }: { noCardsLeft: number }) => {
+
+    return (
+        <div className="visitor-card-frame">
+            <TiltedCard
+                imageSrc="https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=900&q=80&auto=format&fit=crop"
+                altText="Visitor card"
+                captionText={`Visitor cards`}
+                containerHeight="min(96cqw, 96cqh)"
+                containerWidth="min(96cqw, 96cqh)"
+                imageHeight="100%"
+                imageWidth="100%"
+                rotateAmplitude={8}
+                scaleOnHover={1.24}
+                glare={0.5}
+                shadow={0.5}
+            >
+                <div></div>
+                {/* <VisitorWidgetFront card={card} /> */}
+            </TiltedCard>
+        </div>
+    );
+};
+
 export const VisitorWidget = ({ card }: { card: Visitor }) => {
 
     return (

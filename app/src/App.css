@@ -1,13 +1,67 @@
 .card-page {
   position: fixed;
+
   inset: 0;
   box-sizing: border-box;
   display: grid;
-  grid-template-rows: 60px minmax(0, 22vh) minmax(0, 1fr);
+  grid-template-areas:
+    "appbar appbar appbar"
+    ". top ."
+    "left board right"
+    "bottom bottom bottom";
+  grid-template-columns: minmax(64px, 1fr) minmax(0, 6fr) minmax(64px, 1fr);
+  grid-template-rows: 56px minmax(72px, 1fr) minmax(0, 5fr) minmax(144px, 2fr);
   gap: 8px;
-  padding: 8px;
+  /* padding: 8px; */
   overflow: hidden;
   background-color: azure;
+}
+
+.player-slot {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+
+  border: 1px solid rgb(0 0 0 / 15%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 75%);
+}
+
+.player-slot--top {
+  grid-area: top;
+}
+
+.player-slot--left {
+  grid-area: left;
+  margin-left: 8px;
+}
+
+.player-slot--right {
+  grid-area: right;
+  margin-right: 8px;
+}
+
+.player-slot--bottom {
+  grid-area: bottom;
+  margin-right: 8px;
+  margin-left: 8px;
+  margin-bottom: 8px;
+}
+
+.app-bar {
+  grid-area: appbar;
+  position: relative;
+  min-width: 0;
+  height: auto;
+}
+
+.board-display {
+  grid-area: board;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 3fr) auto;
+  min-width: 0;
+  min-height: 0;
+  gap: 8px;
 }
 
 .card-grid {
@@ -17,6 +71,49 @@
   min-width: 0;
   min-height: 0;
   gap: 12px;
+}
+
+.player-info-bar {
+  container-type: size;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  gap: 8px;
+  padding: 8px;
+}
+
+.player-info-bar--horizontal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  align-items: center;
+}
+
+.player-info-bar--vertical {
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.player-info-bar__name {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.player-info-bar--horizontal>.card-front__costs {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  justify-content: space-evenly;
+}
+
+.player-info-bar--vertical>.card-reverse__costs {
+  width: 100%;
+  min-height: 0;
 }
 
 .visitor-section {
@@ -42,4 +139,55 @@
   gap: 12px;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+.gem-bank-display {
+  container-type: size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+}
+
+.gem-bank-display>.card-front__costs {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  justify-content: space-evenly;
+}
+
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 16px;
+  background: #222;
+  color: white;
+  z-index: 100;
+}
+
+.app-bar__title h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.app-bar__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.app-bar__actions button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
 }

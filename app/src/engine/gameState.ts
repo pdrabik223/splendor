@@ -52,6 +52,39 @@ export class GemBank {
         return this.white + this.blue + this.green + this.red + this.brown + this.gold
     }
 
+    static add(a: GemBank, b: GemBank): GemBank {
+        var result = new GemBank();
+
+        result.white = a.white + b.white;
+        result.blue = a.blue + b.blue;
+        result.green = a.green + b.green;
+        result.red = a.red + b.red;
+        result.brown = a.brown + b.brown;
+        result.gold = a.gold + b.gold;
+
+        return result;
+    }
+
+    static subtract(a: GemBank, b: GemBank): GemBank {
+        var result = new GemBank();
+
+        result.white = a.white - b.white;
+        result.blue = a.blue - b.blue;
+        result.green = a.green - b.green;
+        result.red = a.red - b.red;
+        result.brown = a.brown - b.brown;
+        result.gold = a.gold - b.gold;
+
+        if ([result.white
+            , result.blue
+            , result.green
+            , result.red
+            , result.brown
+            , result.gold].some(a => a < 0))
+            throw Error("Invalid subtraction, one or more elements after operation is less than 0")
+        return result;
+    }
+
 }
 
 export class GameState {
@@ -61,7 +94,7 @@ export class GameState {
     visitors: Card[] = []
 
     players: PlayerState[] = [new PlayerState(), new PlayerState(), new PlayerState(), new PlayerState()];
-    colorBank: GemBank = new GemBank();
+    colorBank: GemBank = new GemBank(7, 7, 7, 7, 7, 5);
 
     static async LoadCardsFromMemory(): Promise<GameState> {
 
@@ -81,7 +114,11 @@ export class GameState {
             }),
         ])
             .then(([cardsJson, visitorsJson]) => {
-                gameState.lvl1Cards = (cardsJson.map(Card.fromJSON));
+                const cards = (cardsJson.map(Card.fromJSON));
+                console.log(cards)
+                gameState.lvl1Cards = cards.filter((item: Card) => item.level === 1)
+                gameState.lvl2Cards = cards.filter((item: Card) => item.level === 2)
+                gameState.lvl3Cards = cards.filter((item: Card) => item.level === 3)
                 gameState.visitors = (visitorsJson.map(Visitor.fromJSON));
             })
             .catch(error => { throw new Error(`Failed to load Cards, ${error.toString()}`) });
