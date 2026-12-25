@@ -3,7 +3,7 @@ import type { GameState } from "../engine/gameState";
 import { CardStackWidget, CardWidget } from "./cards/CardWidget";
 
 import { VisitorStackWidget, VisitorWidget } from "./cards/VisitorWidget";
-import { CostDisplay, CostDisplayOnCards } from "./CostDisplay";
+import { CostDisplayOnCards } from "./CostDisplay";
 
 export const BoardDisplay = ({ state }: { state: GameState }) => {
     const gridWidth = 5
@@ -51,10 +51,11 @@ export const BoardDisplay = ({ state }: { state: GameState }) => {
             style={{
                 gridTemplateColumns: `repeat(${gridWidth}, minmax(0, 1fr))`,
                 gridTemplateRows: "minmax(0, 1fr)",
-                height: "clamp(72px, 10vh, 120px)",
+                height: "min(12cqw, 120px, 100cqh)",
+
             }}
         >
-            <div className="gem-bank-display" style={{ gridColumn: "2 / -1" }}>
+            <div className="gem-bank-display" style={{ gridColumn: "2 / -1",  }}>
                 <CostDisplayOnCards
                     showGold={true}
                     isVertical={false}

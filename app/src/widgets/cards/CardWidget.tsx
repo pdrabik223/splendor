@@ -14,7 +14,7 @@ export const CardStackWidget = ({ level, noCardsLeft }: { level: Number, noCards
             imageSrc="https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=900&q=80&auto=format&fit=crop"
             // imageFilter={imageFilters[card.color]}
             altText="Sunset clouds"
-            captionText="Afterglow"
+            // captionText="Afterglow"
             containerHeight="96%"
             containerWidth="96%"
             imageHeight="100%"
@@ -37,7 +37,7 @@ export const CardWidget = ({ card }: { card: Card }) => {
             imageSrc="https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=900&q=80&auto=format&fit=crop"
             // imageFilter={imageFilters[card.color]}
             altText="Sunset clouds"
-            captionText="Afterglow"
+            // captionText="Afterglow"
             containerHeight="96%"
             containerWidth="96%"
             imageHeight="100%"
@@ -89,23 +89,24 @@ const CardFront = ({ card }: { card: Card }) => {
 
 
 
-export const TransparentCard = ({ children }: { children: React.ReactNode }) => {
+export const TransparentCard = ({ children, backContent }: { children: React.ReactNode, backContent: React.ReactNode }) => {
 
     return <>
 
         <TiltedCard
             // imageSrc="https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=900&q=80&auto=format&fit=crop"
             // imageFilter={imageFilters[card.color]}
-
-            containerHeight="96%"
-            containerWidth="96%"
+            // axis="both"
+            containerHeight="100%"
+            containerWidth="100%"
             imageHeight="100%"
             imageWidth="100%"
             rotateAmplitude={8}
             scaleOnHover={1.24}
             glare={0.5}
             shadow={0.5}
-            backContent={children}
+            backContent={backContent}
+            style={{ display: "flex", textAlign: "center", alignItems: "center" }}
         >
             {children}
             {/* <div style={{ backgroundColor: "yellow" }}></div> */}

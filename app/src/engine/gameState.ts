@@ -114,15 +114,34 @@ export class GameState {
             }),
         ])
             .then(([cardsJson, visitorsJson]) => {
-                const cards = (cardsJson.map(Card.fromJSON));
-                console.log(cards)
-                gameState.lvl1Cards = cards.filter((item: Card) => item.level === 1)
-                gameState.lvl2Cards = cards.filter((item: Card) => item.level === 2)
-                gameState.lvl3Cards = cards.filter((item: Card) => item.level === 3)
-                gameState.visitors = (visitorsJson.map(Visitor.fromJSON));
+                const cards = shuffleArray(cardsJson.map(Card.fromJSON));
+
+                gameState.lvl1Cards = (cards.filter((item: Card) => item.level === 1));
+                gameState.lvl2Cards = (cards.filter((item: Card) => item.level === 2));
+                gameState.lvl3Cards = (cards.filter((item: Card) => item.level === 3));
+                gameState.visitors = shuffleArray(visitorsJson.map(Visitor.fromJSON));
             })
             .catch(error => { throw new Error(`Failed to load Cards, ${error.toString()}`) });
 
         return gameState;
     }
+}
+
+function shuffleArray(array: any[]): any[] {
+    let result: any[] = array;
+    let noShuffles: number = array.length;
+
+
+    for (let elem = 0; elem < noShuffles; elem++) {
+        let r1 = Math.floor(Math.random() * result.length)
+        let r2 = Math.floor(Math.random() * result.length)
+
+        console.log(r1)
+        console.log(r2)
+        let a = result[r1];
+        result[r1] = result[r2];
+        result[r2] = a;
+    }
+    console.log(array)
+    return result
 }

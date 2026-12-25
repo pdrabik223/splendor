@@ -46,7 +46,7 @@ export const CostDisplay = ({
 
 
 export const CostDisplayOnCards = ({
-    isVertical = true,
+    
     showGold = false,
     showZeroCounts = false,
     cost,
@@ -64,27 +64,23 @@ export const CostDisplayOnCards = ({
 
     var shapes = getCostShapes(cost, !showZeroCounts, !showGold, size, fontSize);
 
-
-    if (isVertical)
-        return <div className="card-reverse__costs" role="group" aria-label="Visitor cost">
-            {shapes.map(({ area, widget }) => (
-                <TransparentCard>
-                    <div className={`card-reverse__cost card-reverse__cost--${area}`} key={area}>
-                        <>{widget}</>
-                    </div>
-                </TransparentCard>
-            ))}
-        </div>
-
     return <>
         <div className="card-front__costs" role="group" aria-label="Card cost">
             {shapes.map(({ widget }) => (
-                <TransparentCard>
-                    <div style={{ margin: "auto", textAlign: "center" }}>
-                        <div style={{ margin: "auto" }}>
-                            {widget}
-                        </div >
-                    </div>
+                <TransparentCard
+                    backContent={
+                        <div style={{ margin: "auto", textAlign: "center" }}>
+                            <div style={{ margin: "auto" }}>
+                                {widget}
+                            </div >
+                        </div>
+                    }
+                >
+                    {/* <div style={{ margin: "auto", textAlign: "center" }}> */}
+                    <div style={{ margin: "auto", textAlign: "center", backgroundColor: "red" }}>
+                        {widget}
+                    </div >
+                    {/* </div> */}
                 </TransparentCard>
             ))}
         </div>

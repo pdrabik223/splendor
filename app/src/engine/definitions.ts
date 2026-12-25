@@ -25,12 +25,24 @@ export const stringToColor = (text: string): Color => {
 
 export const colorToCSSColor = (color: Color): string => {
     switch (color) {
-        case Color.white: return "#F5F1E8"; // Warm porcelain
+        case Color.white: return "#7ed0ff"; // Warm porcelain
         case Color.blue: return "#456B91"; // Deep muted blue
         case Color.green: return "#587B58"; // Earthy botanical green
         case Color.red: return "#B65B50"; // Muted brick red
         case Color.brown: return "#866044"; // Chestnut brown
         case Color.gold: return "#E0AA24"; // Rich standout gold}
+        default: return "#FF0000";
+    }
+}
+
+export const colorToCSSColorLight = (color: Color): string => {
+    switch (color) {
+        case Color.white: return "#c2e7fc"; // Warm porcelain
+        case Color.blue: return "#86a9cf"; // Deep muted blue
+        case Color.green: return "#88b888"; // Earthy botanical green
+        case Color.red: return "#e39c93"; // Muted brick red
+        case Color.brown: return "#cfa98e"; // Chestnut brown
+        case Color.gold: return "#dbcca6"; // Rich standout gold}
         default: return "#FF0000";
     }
 }

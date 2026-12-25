@@ -22,7 +22,7 @@ export const VisitorStackWidget = ({ noCardsLeft }: { noCardsLeft: number }) => 
                 glare={0.5}
                 shadow={0.5}
             >
-                <div></div>
+                <div>{noCardsLeft}</div>
                 {/* <VisitorWidgetFront card={card} /> */}
             </TiltedCard>
         </div>
