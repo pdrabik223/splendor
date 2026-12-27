@@ -12,7 +12,7 @@
   grid-template-columns: minmax(64px, 1fr) minmax(0, 6fr) minmax(64px, 1fr);
   grid-template-rows: 56px minmax(72px, 1fr) minmax(0, 5fr) minmax(144px, 2fr);
   gap: 8px;
-  /* padding: 8px; */
+  padding: 8px;
   overflow: hidden;
   background-color: azure;
 }
@@ -103,7 +103,7 @@
   text-overflow: ellipsis;
 }
 
-.player-info-bar--horizontal>.card-front__costs {
+.player-info-bar--horizontal > .card-front__costs {
   position: static;
   inset: auto;
   width: 100%;
@@ -111,7 +111,7 @@
   justify-content: space-evenly;
 }
 
-.player-info-bar--vertical>.card-reverse__costs {
+.player-info-bar--vertical > .card-reverse__costs {
   width: 100%;
   min-height: 0;
 }
@@ -147,22 +147,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
   min-width: 0;
   min-height: 0;
-  padding: 8px;
 }
 
-.gem-bank-display>.card-front__costs {
-  position: static;
+.gem-bank-display > .card-front__costs {
+  /* position: static; */
   inset: auto;
   width: 100%;
   height: 100%;
   justify-content: space-evenly;
 }
-
 
 .app-bar {
   display: flex;

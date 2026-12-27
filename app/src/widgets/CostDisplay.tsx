@@ -1,89 +1,157 @@
-
-import type { CSSProperties } from "react"
-import type { GemBank } from "../engine/gameState"
+import type { CSSProperties } from "react";
+import { GemBank } from "../engine/gameState";
 import { getCostShapes } from "./GemWidget";
 import { TransparentCard } from "./cards/CardWidget";
 
-export const CostDisplay = ({
-    isVertical = true,
-    showGold = false,
-    showZeroCounts = false,
-    cost,
-    size,
-    fontSize,
+export const CardReversCostDisplay = ({
+  isVertical = true,
+  showGold = false,
+  showZeroCounts = false,
+  cost,
 }: {
-    isVertical: boolean;
-    showGold: boolean;
-    showZeroCounts: boolean;
-    cost: GemBank;
-    size?: CSSProperties["width"];
-    fontSize?: CSSProperties["fontSize"];
+  isVertical: boolean;
+  showGold: boolean;
+  showZeroCounts: boolean;
+  cost: GemBank;
 }) => {
+  var shapes = getCostShapes(cost, !showZeroCounts, !showGold);
 
+  if (isVertical)
+    return (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "space-between",
+          height: "100%",
+          width: "100%",
+        }}
+      >
+        {shapes.map(({ widget }) => (
+          <>{widget}</>
+        ))}
+      </div>
+    );
 
-    var shapes = getCostShapes(cost, !showZeroCounts, !showGold, size, fontSize);
-
-
-    if (isVertical)
-        return <div className="card-reverse__costs" role="group" aria-label="Visitor cost">
-            {shapes.map(({ area, widget }) => (
-                <div className={`card-reverse__cost card-reverse__cost--${area}`} key={area}>
-                    <>{widget}</>
-                </div>
-            ))}
-        </div>
-
-    return <>
-        <div className="card-front__costs" role="group" aria-label="Card cost">
-            {shapes.map(({ widget }) => (
-                <>{widget}</>
-            ))}
-        </div>
+  return (
+    <>
+      <div
+        style={{
+          //   backgroundColor: "red",
+          height: "100%",
+          width: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        {shapes.map(({ widget }) => (
+          <>{widget}</>
+        ))}
+      </div>
     </>
+  );
+};
 
-}
-
-
-
-export const CostDisplayOnCards = ({
-    
-    showGold = false,
-    showZeroCounts = false,
-    cost,
-    size,
-    fontSize,
+export const PlayerVerticalGemDisplay = ({
+  isVertical = true,
+  showGold = false,
+  showZeroCounts = false,
+  cost,
 }: {
-    isVertical: boolean;
-    showGold: boolean;
-    showZeroCounts: boolean;
-    cost: GemBank;
-    size?: CSSProperties["width"];
-    fontSize?: CSSProperties["fontSize"];
+  isVertical: boolean;
+  showGold: boolean;
+  showZeroCounts: boolean;
+  cost: GemBank;
 }) => {
+  var shapes = getCostShapes(cost, !showZeroCounts, !showGold);
+  return (
+    <div
+      style={{
+        backgroundColor: "red",
+        height: "100%",
+        //   margin: "auto",
+        display: "flex",
+        flexDirection: "column",
+        //   alignItems: "center",
+        // justifyContent: "space-between",
+        //   height: "100%",
+        width: "100%",
+      }}
+    >
+      {shapes.map(({ widget }) => (
+        <>{widget}</>
+      ))}
+    </div>
+  );
+};
 
+export const CardFrontCostDisplay = ({
+  isVertical = true,
+  showGold = false,
+  showZeroCounts = false,
+  cost,
+}: {
+  isVertical: boolean;
+  showGold: boolean;
+  showZeroCounts: boolean;
+  cost: GemBank;
+}) => {
+  var shapes = getCostShapes(cost, !showZeroCounts, !showGold);
 
-    var shapes = getCostShapes(cost, !showZeroCounts, !showGold, size, fontSize);
+  return (
+    <>
+      <div
+        style={{
+          // backgroundColor: "red",
 
-    return <>
-        <div className="card-front__costs" role="group" aria-label="Card cost">
-            {shapes.map(({ widget }) => (
-                <TransparentCard
-                    backContent={
-                        <div style={{ margin: "auto", textAlign: "center" }}>
-                            <div style={{ margin: "auto" }}>
-                                {widget}
-                            </div >
-                        </div>
-                    }
-                >
-                    {/* <div style={{ margin: "auto", textAlign: "center" }}> */}
-                    <div style={{ margin: "auto", textAlign: "center", backgroundColor: "red" }}>
-                        {widget}
-                    </div >
-                    {/* </div> */}
-                </TransparentCard>
-            ))}
-        </div>
+          width: "100%",
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          //   gap: "2%",
+          //   padding: "2%",
+        }}
+      >
+        {shapes.map(({ widget }) => (
+          <>{widget}</>
+        ))}
+      </div>
     </>
+  );
+};
 
-}
+import { v4 as uuidv4 } from "uuid";
+
+export const CostDisplayOnCards = ({ cost }: { cost: GemBank }) => {
+  var shapes = getCostShapes(cost, true, false);
+  var shapeReverses = getCostShapes(new GemBank(), true, false);
+
+  return (
+    <>
+      <div
+        style={{
+          position: "relative",
+          //   backgroundColor: "red",
+          //   top: "5%",
+          //   left: "5%",
+          //   right: "5%",
+          display: "flex",
+          height: "100%",
+          width: "100%",
+          //   alignItems: "center",
+          //   justifyContent: "space-between",
+          //   gap: "1cqh",
+        }}
+      >
+        {shapes.map(({ widget }) => (
+          <TransparentCard key={uuidv4()} backContent={<>{widget}</>}>
+            {widget}
+          </TransparentCard>
+        ))}
+      </div>
+    </>
+  );
+};
