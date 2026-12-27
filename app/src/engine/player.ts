@@ -1,27 +1,36 @@
-import type { Card } from "./definitions";
+import { Color, type Card } from "./definitions";
 import { GemBank } from "./gameState";
 import type { Visitor } from "./visitor";
 
 export class PlayerState {
-    playerName: string = "noname";
-    collectedCards: Card[] = [];
-    collectedVisitors: Visitor[] = [];
-    reservedCards: Card[] = [];
-    gemBank = new GemBank();
+  playerName: string = "noname";
+  playerColor: Color = Color.green;
 
-    getPoints(): number {
-        let sum = this.collectedCards.reduce((sum, item) => sum + item.points, 0);
-        sum += this.collectedVisitors.reduce((sum, item) => sum + item.points, 0);
-        return sum;
-    }
+  collectedCards: Card[] = [];
+  collectedVisitors: Visitor[] = [];
+  reservedCards: Card[] = [];
+  gemBank = new GemBank();
 
-    
-    addGems(newGems: GemBank) {
-        this.gemBank = GemBank.add(this.gemBank, newGems);
+  getPoints(): number {
+    let sum = this.collectedCards.reduce((sum, item) => sum + item.points, 0);
+    sum += this.collectedVisitors.reduce((sum, item) => sum + item.points, 0);
+    return sum;
+  }
+
+  addGems(newGems: GemBank) {
+    this.gemBank = GemBank.add(this.gemBank, newGems);
+  }
+
+  countCardGems(): GemBank {
+    let result = new GemBank();
+    for (let card of this.collectedCards) {
+      result.set(card.color, result.get(card.color) + 1);
     }
-    // getPoints -> number 
-    // Can buy card -> (Card) -> bool
-    // Buy card -> (Card) -> bool
-    // Add Colors -> (coins)
-    // reserve -> (Card)
+    return result;
+  }
+  // getPoints -> number
+  // Can buy card -> (Card) -> bool
+  // Buy card -> (Card) -> bool
+  // Add Colors -> (coins)
+  // reserve -> (Card)
 }

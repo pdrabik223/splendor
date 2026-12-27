@@ -73,10 +73,6 @@ export class Card {
   level: number;
   cost: GemBank;
 
-  hash(): number {
-    return this.level + this.cost.hash();
-  }
-
   constructor(
     color: Color,
     cost: GemBank,

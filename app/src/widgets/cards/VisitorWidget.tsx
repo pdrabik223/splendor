@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import TiltedCard, { TiltedCardLayer } from "../../../components/TiltedCard";
 import "./card.css";
 import { CardReversCostDisplay } from "../CostDisplay";
+import { getCostShapes } from "../GemWidget";
 
 export const VisitorStackWidget = ({
   noCardsLeft,
@@ -86,12 +87,24 @@ const VisitorWidgetFront = ({ card }: { card: Visitor }) => {
           {card.points} pts
         </span>
       )}
-      <CardReversCostDisplay
-        isVertical={false}
-        showGold={false}
-        showZeroCounts={false}
-        cost={card.cost}
-      />
+      <div
+        style={{
+          position: "absolute",
+          left: "5%",
+          bottom: "5%",
+          right: "5%",
+          display: "flex",
+          flexWrap: "wrap",
+          flex: "1 1 160px",
+          flexDirection: "row",
+          alignItems: "end",
+          height: "min(36%, 120px)",
+        }}
+      >
+        {getCostShapes(card.cost, true, true, "card").map(({ widget }) => (
+          <>{widget}</>
+        ))}
+      </div>
     </TiltedCardLayer>
   );
 };

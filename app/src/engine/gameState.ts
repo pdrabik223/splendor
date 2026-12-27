@@ -1,4 +1,4 @@
-import { Card } from "./definitions";
+import { Card, Color } from "./definitions";
 import { PlayerState } from "./player";
 import { Visitor } from "./visitor";
 
@@ -11,13 +11,16 @@ export class GemBank {
   gold: number = 0;
 
   hash(): number {
+    // max number of the same color gems is 7
+    // prices card requiring games of the same type requires 7
+
     return (
       this.white +
-      this.blue * 7 +
-      this.green * 7 ** 2 +
-      this.red * 7 ** 3 +
-      this.brown * 7 ** 4 +
-      this.gold * 7 ** 5
+      this.blue * 8 +
+      this.green * 8 ** 2 +
+      this.red * 8 ** 3 +
+      this.brown * 8 ** 4 +
+      this.gold * 8 ** 5
     );
   }
 
@@ -58,6 +61,53 @@ export class GemBank {
     return (
       this.white + this.blue + this.green + this.red + this.brown + this.gold
     );
+  }
+
+  set(gem: Color, value: number): void {
+    switch (gem) {
+      case Color.white:
+        this.white = value;
+        break;
+      case Color.blue:
+        this.blue = value;
+        break;
+      case Color.green:
+        this.green = value;
+        break;
+      case Color.red:
+        this.red = value;
+        break;
+      case Color.brown:
+        this.brown = value;
+        break;
+      case Color.gold:
+        this.gold = value;
+        break;
+    }
+    throw RangeError(`No such color exist, got: ${gem}`);
+  }
+
+  get(gem: Color): number {
+    switch (gem) {
+      case Color.white:
+        return this.white;
+
+      case Color.blue:
+        return this.blue;
+
+      case Color.green:
+        return this.green;
+
+      case Color.red:
+        return this.red;
+
+      case Color.brown:
+        return this.brown;
+
+      case Color.gold:
+        return this.gold;
+    }
+    throw RangeError(`No such color exist, got: ${gem}`);
   }
 
   static add(a: GemBank, b: GemBank): GemBank {
@@ -106,12 +156,16 @@ export class GameState {
   lvl3Cards: Card[] = [];
   visitors: Card[] = [];
 
+  // game can be played in by  2,3 or 4 players
+  // when it's played by 2 gemBank should be initiated with 5 gems each, and 3 gold
+  // there's some more changes, but fuck it
   players: PlayerState[] = [
     new PlayerState(),
     new PlayerState(),
     new PlayerState(),
     new PlayerState(),
   ];
+
   colorBank: GemBank = new GemBank(7, 7, 7, 7, 7, 5);
 
   gameIteration: number = 0;
