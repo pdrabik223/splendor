@@ -7,12 +7,16 @@ import { CostDisplayOnCards } from "./CostDisplay";
 export const BoardDisplay = ({ state }: { state: GameState }) => {
   const gridWidth = 5;
   const gridHeight = 3;
+
+  const cards = state.getTableCards();
+
   return (
     <div
       style={{
         gridArea: "board",
         display: "grid",
-        // flexDirection: "column",
+        marginRight: "12px",
+        marginLeft: "12px",
         gridTemplateRows: "minmax(0, 1fr) minmax(0, 3fr) auto",
       }}
     >
@@ -38,36 +42,49 @@ export const BoardDisplay = ({ state }: { state: GameState }) => {
           width: "100%",
           height: "100%",
           gap: "12px",
+          //   padding: "0px 12px 12px 0px",
           gridTemplateColumns: `repeat(${gridWidth}, minmax(0, 1fr))`,
           gridTemplateRows: `repeat(${gridHeight}, minmax(0, 1fr))`,
         }}
       >
         <CardStackWidget level={3} noCardsLeft={21} />
-        {state.lvl3Cards.slice(0, gridWidth - 1).map((card, index) => (
-          <CardWidget key={index} card={card} />
+        {cards[0].map((card, index) => (
+          <CardWidget
+            highlight={Math.random() < 0.2}
+            disabled={Math.random() < 0.2}
+            key={index}
+            card={card}
+          />
         ))}
         <CardStackWidget level={3} noCardsLeft={21} />
 
-        {state.lvl2Cards.slice(0, gridWidth - 1).map((card, index) => (
-          <CardWidget key={index} card={card} />
+        {cards[1].map((card, index) => (
+          <CardWidget
+            highlight={Math.random() < 0.2}
+            disabled={Math.random() < 0.2}
+            key={index}
+            card={card}
+          />
         ))}
         <CardStackWidget level={3} noCardsLeft={21} />
 
-        {state.lvl1Cards.slice(0, gridWidth - 1).map((card, index) => (
-          <CardWidget key={index} card={card} />
+        {cards[2].map((card, index) => (
+          <CardWidget
+            highlight={Math.random() < 0.2}
+            disabled={Math.random() < 0.2}
+            key={index}
+            card={card}
+          />
         ))}
       </section>
       <section
         style={{
-          //   backgroundColor: "orange",
           display: "grid",
-
           width: "100%",
-          //   gap: "12px",
           height: "min(7cqw, 120px, 40cqh)",
         }}
       >
-        <CostDisplayOnCards cost={state.colorBank} />
+        <CostDisplayOnCards cost={state.gemBank} />
       </section>
     </div>
   );

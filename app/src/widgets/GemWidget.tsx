@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from "react";
 import {
-  Color,
+  Gem,
   colorToCSSColor,
   colorToCSSColorLight,
 } from "../engine/definitions";
@@ -18,14 +18,14 @@ export function getCostShapes(
   let result: { widget: ReactElement }[] = [];
 
   let gems = [
-    { color: Color.white, cost: cost.white },
-    { color: Color.blue, cost: cost.blue },
-    { color: Color.green, cost: cost.green },
-    { color: Color.red, cost: cost.red },
-    { color: Color.brown, cost: cost.brown },
+    { color: Gem.white, cost: cost.white },
+    { color: Gem.blue, cost: cost.blue },
+    { color: Gem.green, cost: cost.green },
+    { color: Gem.red, cost: cost.red },
+    { color: Gem.brown, cost: cost.brown },
   ];
 
-  if (!skipGold) gems.push({ color: Color.gold, cost: cost.gold });
+  if (!skipGold) gems.push({ color: Gem.gold, cost: cost.gold });
 
   for (let gem of gems) {
     if (!(skipZeros && gem.cost == 0)) {
@@ -45,10 +45,10 @@ export function getCostShapes(
 }
 
 export function Shape({
-  color = Color.blue,
+  color = Gem.blue,
   number,
 }: {
-  color?: Color;
+  color?: Gem;
   number?: number | string | undefined;
 }) {
   return (
@@ -100,10 +100,10 @@ export function Shape({
 }
 
 export function CardShape({
-  color = Color.blue,
+  color = Gem.blue,
   number,
 }: {
-  color?: Color;
+  color?: Gem;
   number?: number | string | undefined;
 }) {
   return (

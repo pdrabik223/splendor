@@ -1,10 +1,12 @@
-import { Color, type Card } from "./definitions";
+import { Gem, type Card } from "./definitions";
 import { GemBank } from "./gameState";
 import type { Visitor } from "./visitor";
 
 export class PlayerState {
   playerName: string = "noname";
-  playerColor: Color = Color.green;
+  playerColor: Gem = Gem.green;
+
+  state: "playing" | "abandoned" | "notPLaying" = "notPLaying";
 
   collectedCards: Card[] = [];
   collectedVisitors: Visitor[] = [];

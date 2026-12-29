@@ -1,4 +1,10 @@
-export const AppBar = ({}: {}) => {
+export const AppBar = ({
+  openSettings,
+  showLog,
+}: {
+  openSettings: () => void;
+  showLog: () => void;
+}) => {
   return (
     <>
       <header
@@ -28,7 +34,7 @@ export const AppBar = ({}: {}) => {
             style={{
               cursor: "pointer",
             }}
-            onClick={() => {}}
+            onClick={openSettings}
           >
             Settings
           </button>
@@ -36,9 +42,9 @@ export const AppBar = ({}: {}) => {
             style={{
               cursor: "pointer",
             }}
-            onClick={() => {}}
+            onClick={showLog}
           >
-            Menu
+            Log
           </button>
         </div>
       </header>

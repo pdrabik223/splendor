@@ -1,4 +1,4 @@
-import { Color, colorToCSSColor } from "../../engine/definitions";
+import { Gem, colorToCSSColor } from "../../engine/definitions";
 import type { Visitor } from "../../engine/visitor";
 import type { CSSProperties } from "react";
 import TiltedCard, { TiltedCardLayer } from "../../../components/TiltedCard";
@@ -59,7 +59,7 @@ const VisitorWidgetRevers = ({ card }: { card: Visitor }) => {
   return (
     <div
       className="card-reverse"
-      style={{ "--card-color": colorToCSSColor(Color.gold) } as CSSProperties}
+      style={{ "--card-color": colorToCSSColor(Gem.gold) } as CSSProperties}
     >
       <header className="card-reverse__header">
         {card.points > 0 && (

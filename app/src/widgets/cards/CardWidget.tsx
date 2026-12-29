@@ -36,9 +36,28 @@ export const CardStackWidget = ({
   );
 };
 
-export const CardWidget = ({ card }: { card: Card }) => {
+export const CardWidget = ({
+  card,
+  showTooltip,
+  onBuy,
+  onReserve,
+  highlight = false,
+  disabled = false,
+}: {
+  card: Card;
+  showTooltip?: boolean;
+  onBuy?: () => void;
+  onReserve?: () => void;
+  highlight?: boolean;
+  disabled?: boolean;
+}) => {
   return (
-    <>
+    <div
+      style={{
+        scale: `${highlight ? 1.2 : 1}`,
+        zIndex: highlight ? 999 : undefined,
+      }}
+    >
       <TiltedCard
         imageSrc={getImage(card)}
         containerHeight="96%"
@@ -49,11 +68,16 @@ export const CardWidget = ({ card }: { card: Card }) => {
         scaleOnHover={1.24}
         glare={0.5}
         shadow={0.5}
+        floating={highlight} // makes it jiggle
         backContent={<CardRevers card={card} />}
+        style={{
+          filter: disabled ? "grayscale(100%)" : "grayscale(0%)",
+          transition: "filter 0.3s ease",
+        }}
       >
         <CardFront card={card} />
       </TiltedCard>
-    </>
+    </div>
   );
 };
 
@@ -117,7 +141,7 @@ const CardFront = ({ card }: { card: Card }) => {
               lineHeight: 1,
             }}
           >
-            {card.points} ptsf
+            {card.points} pts
           </span>
         )}
         <span

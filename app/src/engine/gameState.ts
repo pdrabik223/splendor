@@ -1,154 +1,8 @@
-import { Card, Color } from "./definitions";
+import { Card, Gem } from "./definitions";
+import { GemBank } from "./gemBank";
+import { BuyCard, GetGems, ReserveCard } from "./moves";
 import { PlayerState } from "./player";
 import { Visitor } from "./visitor";
-
-export class GemBank {
-  white: number = 0;
-  blue: number = 0;
-  green: number = 0;
-  red: number = 0;
-  brown: number = 0;
-  gold: number = 0;
-
-  hash(): number {
-    // max number of the same color gems is 7
-    // prices card requiring games of the same type requires 7
-
-    return (
-      this.white +
-      this.blue * 8 +
-      this.green * 8 ** 2 +
-      this.red * 8 ** 3 +
-      this.brown * 8 ** 4 +
-      this.gold * 8 ** 5
-    );
-  }
-
-  constructor(
-    white?: number,
-    blue?: number,
-    green?: number,
-    red?: number,
-    brown?: number,
-    gold?: number,
-  ) {
-    this.white = white ?? 0;
-    this.blue = blue ?? 0;
-    this.green = green ?? 0;
-    this.red = red ?? 0;
-    this.brown = brown ?? 0;
-    this.gold = gold ?? 0;
-  }
-
-  static fromJSON(json: {
-    white?: number;
-    blue?: number;
-    green?: number;
-    red?: number;
-    brown?: number;
-    gold?: number;
-  }) {
-    return new GemBank(
-      json.white,
-      json.blue,
-      json.green,
-      json.red,
-      json.brown,
-      json.gold,
-    );
-  }
-  getSum() {
-    return (
-      this.white + this.blue + this.green + this.red + this.brown + this.gold
-    );
-  }
-
-  set(gem: Color, value: number): void {
-    switch (gem) {
-      case Color.white:
-        this.white = value;
-        break;
-      case Color.blue:
-        this.blue = value;
-        break;
-      case Color.green:
-        this.green = value;
-        break;
-      case Color.red:
-        this.red = value;
-        break;
-      case Color.brown:
-        this.brown = value;
-        break;
-      case Color.gold:
-        this.gold = value;
-        break;
-    }
-    throw RangeError(`No such color exist, got: ${gem}`);
-  }
-
-  get(gem: Color): number {
-    switch (gem) {
-      case Color.white:
-        return this.white;
-
-      case Color.blue:
-        return this.blue;
-
-      case Color.green:
-        return this.green;
-
-      case Color.red:
-        return this.red;
-
-      case Color.brown:
-        return this.brown;
-
-      case Color.gold:
-        return this.gold;
-    }
-    throw RangeError(`No such color exist, got: ${gem}`);
-  }
-
-  static add(a: GemBank, b: GemBank): GemBank {
-    var result = new GemBank();
-
-    result.white = a.white + b.white;
-    result.blue = a.blue + b.blue;
-    result.green = a.green + b.green;
-    result.red = a.red + b.red;
-    result.brown = a.brown + b.brown;
-    result.gold = a.gold + b.gold;
-
-    return result;
-  }
-
-  static subtract(a: GemBank, b: GemBank): GemBank {
-    var result = new GemBank();
-
-    result.white = a.white - b.white;
-    result.blue = a.blue - b.blue;
-    result.green = a.green - b.green;
-    result.red = a.red - b.red;
-    result.brown = a.brown - b.brown;
-    result.gold = a.gold - b.gold;
-
-    if (
-      [
-        result.white,
-        result.blue,
-        result.green,
-        result.red,
-        result.brown,
-        result.gold,
-      ].some((a) => a < 0)
-    )
-      throw Error(
-        "Invalid subtraction, one or more elements after operation is less than 0",
-      );
-    return result;
-  }
-}
 
 export class GameState {
   lvl1Cards: Card[] = [];
@@ -166,7 +20,7 @@ export class GameState {
     new PlayerState(),
   ];
 
-  colorBank: GemBank = new GemBank(7, 7, 7, 7, 7, 5);
+  gemBank: GemBank = new GemBank(7, 7, 7, 7, 7, 5);
 
   gameIteration: number = 0;
   currentPlayer: number = 0;
@@ -201,8 +55,112 @@ export class GameState {
 
     return gameState;
   }
-}
 
+  getPlayerById(playerID: number | string) {
+    var player: PlayerState;
+
+    if (typeof playerID === "number") {
+      player = this.players[playerID];
+    } else if (typeof playerID === "string") {
+      var filtered = this.players.filter((val) => val.playerName == playerID);
+      if (filtered.length == 0) throw Error(`Unknown player name: ${playerID}`);
+      if (filtered.length > 1)
+        throw Error(`Multiple players have the same name: ${playerID}`);
+      player = filtered[0];
+    } else {
+      throw Error(`Player not found by id: ${playerID}`);
+    }
+    return player;
+  }
+
+  getReserveCardMoves(player: PlayerState) {
+    let reserveCardMoves: ReserveCard[] = [];
+
+    // player can not have more than 3 reserved cards
+    if (player.reservedCards.length > 3) return reserveCardMoves;
+
+    // when reserving card, user is granted 1 gold
+    // this is the only way to get gold
+    for (let card of this.lvl1Cards) {
+      reserveCardMoves.push(
+        new ReserveCard(
+          this,
+          player.playerName,
+          card,
+          player.gemBank.getSum() < 10 && this.gemBank.gold > 0,
+        ),
+      );
+    }
+    for (let card of this.lvl2Cards) {
+      reserveCardMoves.push(
+        new ReserveCard(
+          this,
+          player.playerName,
+          card,
+          player.gemBank.getSum() < 10 && this.gemBank.gold > 0,
+        ),
+      );
+    }
+    for (let card of this.lvl3Cards) {
+      reserveCardMoves.push(
+        new ReserveCard(
+          this,
+          player.playerName,
+          card,
+          player.gemBank.getSum() < 10 && this.gemBank.gold > 0,
+        ),
+      );
+    }
+    return reserveCardMoves;
+  }
+
+  getTableCards(): Card[][] {
+    return [
+      this.lvl1Cards.slice(0, 4),
+      this.lvl2Cards.slice(0, 4),
+      this.lvl3Cards.slice(0, 4),
+    ];
+  }
+
+  getBuyCardMoves(player: PlayerState) {
+    let buyCardMoves: BuyCard[] = [];
+
+    // player buys cards with his gems
+    // every card in collection, acts as additional gem of it's type
+    // Gold can be used in place of any gem
+
+    // Cards can be bought from board or from player's reserved cards pool
+    // or directly from the board
+    for (let card of player.reservedCards.concat(...this.getTableCards())) {
+      if (
+        GemBank.canBuy(
+          card.cost,
+          GemBank.add(player.countCardGems(), player.gemBank),
+        )
+      ) {
+        buyCardMoves.push(new BuyCard(this, player.playerName, card));
+      }
+    }
+    return buyCardMoves;
+  }
+
+  getMovesForPlayer(playerID: number | string) {
+    const player = this.getPlayerById(playerID);
+
+    let getGemsMoves: GetGems[] = [];
+    let gemBanks = this.gemBank.getGemMoves(10 - player.gemBank.getSum());
+
+    for (let bank of gemBanks) {
+      getGemsMoves.push(new GetGems(this, player.playerName, bank));
+    }
+
+    return [
+      getGemsMoves,
+      this.getBuyCardMoves(player),
+      this.getReserveCardMoves(player),
+    ];
+  }
+}
 function shuffleArray(array: any[]): any[] {
   let result: any[] = array;
   let noShuffles: number = array.length;
@@ -217,3 +175,4 @@ function shuffleArray(array: any[]): any[] {
   }
   return result;
 }
+export { GemBank };
