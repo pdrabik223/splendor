@@ -134,16 +134,10 @@ export const CostDisplayOnCards = ({ cost }: { cost: GemBank }) => {
       <div
         style={{
           position: "relative",
-          //   backgroundColor: "red",
-          //   top: "5%",
-          //   left: "5%",
-          //   right: "5%",
           display: "flex",
           height: "100%",
           width: "100%",
-          //   alignItems: "center",
-          //   justifyContent: "space-between",
-          //   gap: "1cqh",
+        //   aspectRatio: "5 / 1",
         }}
       >
         {shapes.map(({ widget }) => (

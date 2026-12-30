@@ -1,4 +1,4 @@
-import { colorToCSSColor, type Card } from "../../engine/definitions";
+import { colorToCSSColor, Gem, type Card } from "../../engine/definitions";
 import TiltedCard, { TiltedCardLayer } from "../../../components/TiltedCard";
 import type { CSSProperties } from "react";
 import "./card.css";
@@ -39,14 +39,14 @@ export const CardStackWidget = ({
 export const CardWidget = ({
   card,
   showTooltip,
-  onBuy,
+  onSelect,
   onReserve,
   highlight = false,
   disabled = false,
 }: {
   card: Card;
   showTooltip?: boolean;
-  onBuy?: () => void;
+  onSelect?: () => void;
   onReserve?: () => void;
   highlight?: boolean;
   disabled?: boolean;
@@ -67,6 +67,7 @@ export const CardWidget = ({
         rotateAmplitude={8}
         scaleOnHover={1.24}
         glare={0.5}
+        onClick={onSelect}
         shadow={0.5}
         floating={highlight} // makes it jiggle
         backContent={<CardRevers card={card} />}
@@ -89,7 +90,7 @@ const CardRevers = ({ card }: { card: Card }) => {
       style={{ "--card-color": colorToCSSColor(card.color) } as CSSProperties}
     >
       <header className="card-reverse__header">
-        <span className="card-reverse__points">{card.points} pts</span>
+        <CardPoints value={card.points} color={card.color} />
       </header>
       <div
         style={{
@@ -120,49 +121,63 @@ const CardRevers = ({ card }: { card: Card }) => {
   );
 };
 
+const CardPoints = ({ value, color }: { value?: number; color?: Gem }) => {
+  return (
+    <>
+      {value != undefined && value > 0 && (
+        <span
+          style={{
+            position: "absolute",
+            top: "5%",
+            left: "5%",
+            padding: "0.25em 0.55em",
+            borderRadius: "999px",
+            background: "rgb(0 0 0 / 65%)",
+            color: `${color != undefined ? colorToCSSColor(color) : "#fff"}`,
+            fontSize: "max(0.5rem, min(8cqw, 8cqh))",
+            fontWeight: 700,
+            lineHeight: 1,
+          }}
+        >
+          {value} pts
+        </span>
+      )}
+    </>
+  );
+};
+
 const CardFront = ({ card }: { card: Card }) => {
   var shapes = getCostShapes(card.cost, true, true);
 
   return (
     <div style={{}}>
       <TiltedCardLayer depth={30} className="card-front__layer">
-        {card.points > 0 && (
-          <span
-            style={{
-              position: "absolute",
-              top: "5%",
-              left: "5%",
-              padding: "0.25em 0.55em",
-              borderRadius: "999px",
-              background: "rgb(0 0 0 / 65%)",
-              color: "#fff",
-              fontSize: "max(0.5rem, min(8cqw, 8cqh))",
-              fontWeight: 700,
-              lineHeight: 1,
-            }}
-          >
-            {card.points} pts
-          </span>
-        )}
+        <CardPoints value={card.points} />
         <span
           style={{
             position: "absolute",
             top: "0px",
             right: "0px",
-            height: "min(50%, 120px)",
-            // width: "20%",
+            height: "min(40%, 120px)",
             margin: "4%",
-            // padding: "0.25em 0.55em",
           }}
         >
-          <CardShape color={card.color} number={2} />
+          <CardShape color={card.color} number={1} />
         </span>
         <div
           className="card-front__costs"
           style={{
-            height: "min(15cqw, 15cqh, 120px)",
+            position: "absolute",
+            bottom: "5%",
+            left: "5%",
+            right: "5%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "2%",
+            height: "min(17cqw, 17cqh, 120px)",
             flexWrap: "nowrap",
-            gap: "0.5cqh",
+            // gap: "0.5cqh",
           }}
         >
           {shapes.map(({ widget }) => (
@@ -186,7 +201,15 @@ export const TransparentCard = ({
   backContent: React.ReactNode;
 }) => {
   return (
-    <>
+    <div
+      style={{
+        containerType: "size",
+        display: "grid",
+        placeItems: "center",
+        width: "100%",
+        height: "100%",
+      }}
+    >
       <TiltedCard
         // imageSrc="https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=900&q=80&auto=format&fit=crop"
         // imageFilter={imageFilters[card.color]}
@@ -205,6 +228,6 @@ export const TransparentCard = ({
       >
         {children}
       </TiltedCard>
-    </>
+    </div>
   );
 };

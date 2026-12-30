@@ -16,7 +16,6 @@ export const VisitorStackWidget = ({
       <TiltedCard
         imageSrc="https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=900&q=80&auto=format&fit=crop"
         altText="Visitor card"
-        captionText={`Visitor cards`}
         containerHeight="min(96cqw, 96cqh)"
         containerWidth="min(96cqw, 96cqh)"
         imageHeight="100%"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { GameState } from "./engine/gameState";
-import { BoardDisplay } from "./widgets/BoardDisplay";
+import { BoardDisplay, CompactBoardDisplay } from "./widgets/BoardDisplay";
 
 import { TopPlayerDisplay } from "./widgets/playerStateWidgets/Top";
 import { RightPlayerDisplay } from "./widgets/playerStateWidgets/Right";
@@ -28,7 +28,8 @@ function App() {
   if (isLoading) return <p>Loading cards…</p>;
   return (
     <>
-      <BoardDisplay state={gameState} />
+    
+      <CompactBoardDisplay state={gameState} />
       <TopPlayerDisplay
         gameState={gameState}
         bottomPlayerIndex={bottomPlayerIndex}
